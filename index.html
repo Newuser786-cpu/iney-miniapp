@@ -209,60 +209,681 @@
       <button type="button" id="consultant-close" style="background:transparent;border:1px solid #65758a;border-radius:10px;padding:10px 14px;color:#e8eef6;">← Назад</button>
       <strong style="font-size:19px;">Консультант ИНЕЙ</strong>
     </header>
-    <p style="font-size:12px;color:#9aa9bd;margin:0 0 12px;">Информационный помощник по приложению и безопасной эксплуатации. Ответы автоматические, не от человека.</p>
+    <p style="font-size:12px;color:#9aa9bd;margin:0 0 12px;">Помощник магазина ИНЕЙ. Спросите про вкусы, модели или адрес. Ответы автоматические, не от человека.</p>
     <div id="consultant-messages" role="log" aria-live="polite" style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:10px 2px 16px;"></div>
     <form id="consultant-form" style="display:flex;gap:8px;align-items:center;padding:8px 0;">
-      <input id="consultant-input" aria-label="Ваш вопрос" autocomplete="off" maxlength="1000" placeholder="Напишите вопрос..." style="flex:1;min-width:0;background:#1b2636;color:#fff;border:1px solid #617085;border-radius:12px;padding:14px;font-size:16px;" required />
+      <input id="consultant-input" aria-label="Ваш вопрос" autocomplete="off" maxlength="1000" placeholder="Спросите про вкусы, модель или адрес..." style="flex:1;min-width:0;background:#1b2636;color:#fff;border:1px solid #617085;border-radius:12px;padding:14px;font-size:16px;" required />
       <button type="submit" style="border:0;background:#b7c7d6;color:#070b14;border-radius:12px;padding:14px;font-size:16px;font-weight:700;">➤</button>
     </form>
   </section>
   <script>
+/* ИНЕЙ Mini App consultant — pure rule-based answers from catalog.json */
+(function (root) {
+  var MAP_URL = "https://yandex.ru/maps/?text=" + encodeURIComponent("Москва, Большая Юшуньская 1А к4");
+  var ADDRESS_LINE = "Москва, ул. Большая Юшуньская, 1А, корп. 4";
+  var HOURS_LINE = "ежедневно 10:00–19:00";
+  var SHOP_BLOCK =
+    "Покупка — только лично в магазине ИНЕЙ: " + ADDRESS_LINE + ", " + HOURS_LINE +
+    ". Наличие и цену уточняйте у консультанта в магазине. При покупке проверяется возраст 18+.";
+  var NO_REMOTE =
+    "Онлайн-заказ, оплата и доставка недоступны: дистанционная продажа никотиновой продукции в России запрещена.";
+  var STOCK_NOTE = "Наличие и цену уточняйте у консультанта в магазине.";
+  var AGE_NOTE = "При покупке проверяется возраст 18+.";
+  var FLAVOR_LIMIT = 15;
+  var SEARCH_LIMIT = 24;
+
+  var ALIASES = {
+    pafos: ["pafos", "пафос", "9-z38", "9z38", "9 z38", "pafos 9"],
+    bm16000: ["bm16000", "bm 16000", "бм16000", "бм 16000", "bm16k"],
+    dura9000: [
+      "dura 9000", "dura9000", "дура 9000", "дура9000",
+      "puffmi 9000", "puff mi 9000", "pufmi 9000", "пуфми 9000", "пафми 9000",
+      "puffmi dura", "пуфми dura", "пуфми дура"
+    ],
+    blush23000: [
+      "blush 23000", "blush23000", "puffmi blush", "puffmi 23000",
+      "пуфми 23000", "пафми 23000", "блаш 23000", "blush"
+    ],
+    mo30000: ["mo30000", "mo 30000", "мо30000", "мо 30000", "mo30k", "мо 30"],
+    waka: ["waka", "вака", "sopro", "so pro", "сопро", "waka sopro"],
+    xice: [
+      "x-ice", "xice", "x ice", "x-link ice", "xlink ice", "x-link", "xlink",
+      "икс айс", "иксайс", "х-айс", "х айс", "x link"
+    ],
+    vozol: ["vozol", "возол", "воzol", "gear power", "гир пауэр", "vozol gear"],
+    xland: ["xland", "x-land", "x land", "иксленд", "икслэнд", "хленд", "хланд", "xland 15000"],
+    geekbar911: [
+      "geek bar 911", "geekbar 911", "geek bar", "geekbar", "гик бар", "гикбар",
+      "geekbar911", "гик бар 911"
+    ],
+    os25000: ["os25000", "os 25000", "ос25000", "ос 25000", "os25k"],
+    toyz: ["toyz", "тойз", "toys"],
+    kosyak: ["kos yak", "kosyak", "косяк", "kos-yak", "kosyak hard"],
+    narcoz: ["narcoz", "наркоз", "narcoz+", "наркоз+"],
+    chapman: ["chapman", "чапман"],
+    monashka: ["монашка", "monashka", "монашка hard"],
+    monstervapor: ["monstervapor", "monster vapor", "монстер вейпор", "монстервайпор", "monster vapour", "монстер вапор"],
+    skala: ["skala", "скала", "atlas cooler", "atlas"]
+  };
+
+  var FAMILY = [
+    { keys: ["puffmi", "pufmi", "пуфми", "пафми", "puff mi"], ids: ["dura9000", "blush23000"] },
+    {
+      keys: ["lost mary", "lostmary", "лост мери", "лост мэри", "лостмари", "lost meri", "lostmerry"],
+      ids: ["bm16000", "mo30000", "xice", "os25000"]
+    }
+  ];
+
+  var FLAVOR_TERMS = [
+    { keys: ["арбуз", "watermelon"], label: "арбуз" },
+    { keys: ["клубник", "strawberry"], label: "клубника" },
+    { keys: ["мята", "мятн", "ментол", "menthol", "mint"], label: "мята" },
+    { keys: ["ледяной", "ледян", "холодок", "холодк", "со льдом", "ice"], label: "лёд / холодок" },
+    { keys: ["черник", "blueberry", "blueberr"], label: "черника" },
+    { keys: ["малин", "raspberry"], label: "малина" },
+    { keys: ["виноград", "grape"], label: "виноград" },
+    { keys: ["манго", "mango"], label: "манго" },
+    { keys: ["яблок", "apple"], label: "яблоко" },
+    { keys: ["персик", "peach"], label: "персик" },
+    { keys: ["вишня", "вишн", "cherry"], label: "вишня" },
+    { keys: ["лимон", "lemon"], label: "лимон" },
+    { keys: ["лайм", "lime"], label: "лайм" },
+    { keys: ["ананас", "pineapple"], label: "ананас" },
+    { keys: ["банан", "banana"], label: "банан" },
+    { keys: ["табак", "tobacco"], label: "табак" },
+    { keys: ["дыня", "melon"], label: "дыня" },
+    { keys: ["киви", "kiwi"], label: "киви" },
+    { keys: ["гуава", "guava"], label: "гуава" },
+    { keys: ["кола", "cola"], label: "кола" },
+    { keys: ["апельсин", "orange"], label: "апельсин" },
+    { keys: ["грейпфрут", "grapefruit"], label: "грейпфрут" },
+    { keys: ["гранат", "pomegranate"], label: "гранат" },
+    { keys: ["ежевик", "blackberry"], label: "ежевика" },
+    { keys: ["смородин"], label: "смородина" },
+    { keys: ["клюква", "cranberry"], label: "клюква" },
+    { keys: ["кокос", "coconut"], label: "кокос" },
+    { keys: ["кофе", "coffee"], label: "кофе" },
+    { keys: ["чай", "tea"], label: "чай" },
+    { keys: ["груша", "pear"], label: "груша" },
+    { keys: ["маракуй", "passion"], label: "маракуйя" },
+    { keys: ["питай", "pitaya", "dragon"], label: "питайя" },
+    { keys: ["алоэ", "aloe"], label: "алоэ" },
+    { keys: ["энергетик", "energy"], label: "энергетик" },
+    { keys: ["жвачка", "bubblegum", "bubble gum"], label: "жвачка" }
+  ];
+
+  function fold(s) {
+    return String(s || "")
+      .toLocaleLowerCase("ru-RU")
+      .replace(/ё/g, "е")
+      .replace(/[«»“”"'`.,!?():;[\]{}|/\\+_]+/g, " ")
+      .replace(/-/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function compact(s) {
+    return fold(s).replace(/\s+/g, "");
+  }
+
+  function escapeRe(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function pluralVkus(n) {
+    var m = n % 100;
+    if (m >= 11 && m <= 14) return "вкусов";
+    var d = n % 10;
+    if (d === 1) return "вкус";
+    if (d >= 2 && d <= 4) return "вкуса";
+    return "вкусов";
+  }
+
+  function allBrands(catalog) {
+    var out = [];
+    var i, list;
+    list = (catalog && catalog.devices) || [];
+    for (i = 0; i < list.length; i++) out.push({ brand: list[i], section: "devices" });
+    list = (catalog && catalog.liquids) || [];
+    for (i = 0; i < list.length; i++) out.push({ brand: list[i], section: "liquids" });
+    return out;
+  }
+
+  function findById(catalog, id) {
+    var all = allBrands(catalog);
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].brand.id === id) return all[i];
+    }
+    return null;
+  }
+
+  function extractNums(s) {
+    var m = String(s || "").match(/\d{3,}/g);
+    return m || [];
+  }
+
+  function scoreBrand(item, qFold, qComp, qNums) {
+    var brand = item.brand;
+    var score = 0;
+    var names = [brand.id, brand.name].concat(ALIASES[brand.id] || []);
+    var i, a, c;
+    for (i = 0; i < names.length; i++) {
+      a = fold(names[i]);
+      c = compact(names[i]);
+      if (c.length >= 3 && qComp.indexOf(c) !== -1) {
+        score = Math.max(score, 90 + Math.min(c.length, 25));
+      } else if (a.length >= 4 && qFold.indexOf(a) !== -1) {
+        score = Math.max(score, 80 + Math.min(a.length, 20));
+      }
+    }
+    var bag = compact([brand.id, brand.name, brand.meta].join(" "));
+    var bNums = extractNums(brand.id + " " + brand.name + " " + (brand.meta || ""));
+    if (qNums.length) {
+      var hit = false;
+      for (i = 0; i < qNums.length; i++) {
+        if (bNums.indexOf(qNums[i]) !== -1 || bag.indexOf(qNums[i]) !== -1) {
+          score += 45;
+          hit = true;
+        }
+      }
+      if (!hit) score -= 20;
+    }
+    return score;
+  }
+
+  function familyHits(qFold, qComp) {
+    var hits = [];
+    for (var i = 0; i < FAMILY.length; i++) {
+      var f = FAMILY[i];
+      for (var k = 0; k < f.keys.length; k++) {
+        var a = fold(f.keys[k]);
+        var c = compact(f.keys[k]);
+        if ((a.length >= 4 && qFold.indexOf(a) !== -1) || (c.length >= 4 && qComp.indexOf(c) !== -1)) {
+          hits.push(f);
+          break;
+        }
+      }
+    }
+    return hits;
+  }
+
+  function matchBrands(catalog, question) {
+    var qFold = fold(question);
+    var qComp = compact(question);
+    var qNums = extractNums(qFold);
+    var all = allBrands(catalog);
+    var scored = [];
+    var i, s;
+    for (i = 0; i < all.length; i++) {
+      s = scoreBrand(all[i], qFold, qComp, qNums);
+      if (s >= 80) scored.push({ item: all[i], score: s });
+    }
+    var fam = familyHits(qFold, qComp);
+    for (i = 0; i < fam.length; i++) {
+      var ids = fam[i].ids;
+      for (var j = 0; j < ids.length; j++) {
+        var found = findById(catalog, ids[j]);
+        if (!found) continue;
+        var already = false;
+        for (var x = 0; x < scored.length; x++) {
+          if (scored[x].item.brand.id === found.brand.id) {
+            already = true;
+            break;
+          }
+        }
+        if (!already) {
+          var extra = scoreBrand(found, qFold, qComp, qNums);
+          scored.push({ item: found, score: Math.max(70, extra) });
+        }
+      }
+    }
+    scored.sort(function (a, b) { return b.score - a.score; });
+    if (!scored.length) return [];
+    var top = scored[0].score;
+    var out = [];
+    for (i = 0; i < scored.length; i++) {
+      if (scored[i].score >= top - 25 && scored[i].score >= 70) out.push(scored[i].item);
+    }
+    return out;
+  }
+
+  function detectFlavorTerms(question) {
+    var q = fold(question);
+    var hits = [];
+    for (var i = 0; i < FLAVOR_TERMS.length; i++) {
+      var term = FLAVOR_TERMS[i];
+      for (var k = 0; k < term.keys.length; k++) {
+        var key = fold(term.keys[k]);
+        if (key.length < 3) continue;
+        if (q.indexOf(key) !== -1) {
+          hits.push(term);
+          break;
+        }
+      }
+    }
+    return hits;
+  }
+
+  function flavorMatches(fl, terms) {
+    var text = fold((fl.name || "") + " " + (fl.meta || ""));
+    for (var i = 0; i < terms.length; i++) {
+      var ok = false;
+      for (var k = 0; k < terms[i].keys.length; k++) {
+        if (text.indexOf(fold(terms[i].keys[k])) !== -1) { ok = true; break; }
+      }
+      if (!ok) return false;
+    }
+    return true;
+  }
+
+  function formatFlavorList(flavors, limit) {
+    limit = limit || FLAVOR_LIMIT;
+    var lines = [];
+    var n = Math.min(flavors.length, limit);
+    for (var i = 0; i < n; i++) lines.push("• " + flavors[i].name);
+    if (flavors.length > n) {
+      var rest = flavors.length - n;
+      lines.push("…и ещё " + rest + " " + pluralVkus(rest) + ". Полный список — в карточке модели.");
+    }
+    return lines.join("\n");
+  }
+
+  function brandIntro(brand) {
+    var n = (brand.flavors || []).length;
+    var line = brand.name;
+    if (brand.meta) line += " — " + brand.meta;
+    line += ". В каталоге " + n + " " + pluralVkus(n) + ".";
+    if (brand.incomplete) {
+      line += " Список может быть неполным — полный перечень уточняйте в магазине.";
+    }
+    return line;
+  }
+
+  function actionsFor(items) {
+    var acts = [];
+    var seen = {};
+    for (var i = 0; i < items.length && acts.length < 4; i++) {
+      var b = items[i].brand;
+      if (seen[b.id]) continue;
+      seen[b.id] = true;
+      acts.push({ id: b.id, label: "Открыть " + b.name });
+    }
+    return acts;
+  }
+
+  function reply(text, items) {
+    return {
+      text: text,
+      links: [{ href: MAP_URL, label: "Открыть в Яндекс Картах" }],
+      actions: items && items.length ? actionsFor(items) : [],
+      includeMap: /Юшуньская|доставк|онлайн-заказ/i.test(text)
+    };
+  }
+
+  function maybeMap(text, include) {
+    var obj = { text: text, links: [], actions: [], includeMap: !!include };
+    if (include) obj.links = [{ href: MAP_URL, label: "Открыть в Яндекс Картах" }];
+    return obj;
+  }
+
+  function withMap(text, items) {
+    var t = text;
+    if (t.indexOf(MAP_URL) === -1 && /Юшуньская|магазине ИНЕЙ|доставк|Онлайн-заказ/i.test(t)) {
+      t += "\n\nКарта: " + MAP_URL;
+    }
+    return {
+      text: t,
+      links: [{ href: MAP_URL, label: "Открыть в Яндекс Картах" }],
+      actions: items && items.length ? actionsFor(items) : []
+    };
+  }
+
+  function listSection(catalog, section) {
+    var list = (catalog && catalog[section]) || [];
+    var title = section === "liquids" ? "Жидкости в каталоге ИНЕЙ:" : "Одноразовые устройства в каталоге ИНЕЙ:";
+    var lines = [title, ""];
+    for (var i = 0; i < list.length; i++) {
+      var b = list[i];
+      var n = (b.flavors || []).length;
+      var row = "• " + b.name + " — " + n + " " + pluralVkus(n);
+      if (b.meta) row += " (" + b.meta + ")";
+      if (b.incomplete) row += ", список может быть неполным";
+      lines.push(row);
+    }
+    lines.push("", STOCK_NOTE);
+    var items = list.map(function (b) { return { brand: b, section: section }; });
+    return { text: lines.join("\n"), links: [], actions: actionsFor(items.slice(0, 4)) };
+  }
+
+  function describeBrand(item) {
+    var brand = item.brand;
+    var flavors = brand.flavors || [];
+    var parts = [brandIntro(brand), "", formatFlavorList(flavors), "", STOCK_NOTE];
+    return { text: parts.join("\n"), links: [], actions: actionsFor([item]) };
+  }
+
+  function describeMany(items) {
+    var lines = ["В каталоге несколько подходящих моделей:", ""];
+    for (var i = 0; i < items.length; i++) {
+      var b = items[i].brand;
+      var n = (b.flavors || []).length;
+      var row = "• " + b.name + " — " + n + " " + pluralVkus(n);
+      if (b.meta) row += " (" + b.meta + ")";
+      lines.push(row);
+    }
+    lines.push("", "Напишите название модели — покажу вкусы. " + STOCK_NOTE);
+    return { text: lines.join("\n"), links: [], actions: actionsFor(items) };
+  }
+
+  function searchFlavors(catalog, terms) {
+    var labels = [];
+    var i, j;
+    for (i = 0; i < terms.length; i++) {
+      if (labels.indexOf(terms[i].label) === -1) labels.push(terms[i].label);
+    }
+    var shown = 0;
+    var total = 0;
+    var matchedItems = [];
+    var blocks = [];
+    var all = allBrands(catalog);
+    function collect(section, title) {
+      var rows = [];
+      for (i = 0; i < all.length; i++) {
+        if (all[i].section !== section) continue;
+        var hits = [];
+        var fls = all[i].brand.flavors || [];
+        for (j = 0; j < fls.length; j++) {
+          if (flavorMatches(fls[j], terms)) hits.push(fls[j]);
+        }
+        if (!hits.length) continue;
+        total += hits.length;
+        matchedItems.push(all[i]);
+        var names = [];
+        var cap = 4;
+        for (j = 0; j < hits.length && j < cap; j++) names.push(hits[j].name);
+        var extra = hits.length > cap ? " и ещё " + (hits.length - cap) : "";
+        if (shown < SEARCH_LIMIT) {
+          rows.push("• " + all[i].brand.name + " — " + names.join(", ") + extra);
+          shown++;
+        }
+      }
+      if (rows.length) blocks.push(title + "\n" + rows.join("\n"));
+    }
+    collect("devices", "Одноразовые:");
+    collect("liquids", "Жидкости:");
+    if (!total) {
+      return {
+        text: "В текущем каталоге не нашёл вкусов с «" + labels.join(", ") + "». Могу подсказать другие вкусы или модели. " + STOCK_NOTE,
+        links: [],
+        actions: []
+      };
+    }
+    var head = "В каталоге нашёл вкусы с «" + labels.join(", ") + "» (" + total + " " + pluralVkus(total) + "):";
+    var text = head + "\n\n" + blocks.join("\n\n") + "\n\n" + STOCK_NOTE;
+    return { text: text, links: [], actions: actionsFor(matchedItems) };
+  }
+
+  function isOnlyGreeting(q) {
+    var t = fold(q).replace(/[^a-zа-я0-9\s]+/gi, " ").replace(/\s+/g, " ").trim();
+    return /^(привет|здравствуйте|здравствуй|добрый день|доброе утро|добрый вечер|добро пожаловать|здрасте|здрасьте|hello|hi|хай|здарова|доброго)$/.test(t);
+  }
+
+  function answer(question, catalog) {
+    var raw = String(question || "").trim();
+    if (!raw) {
+      return { text: "Напишите вопрос — например, про вкусы, модель или адрес магазина.", links: [], actions: [] };
+    }
+    var q = fold(raw);
+
+    if (isOnlyGreeting(raw)) {
+      return {
+        text: "Здравствуйте! Я консультант магазина ИНЕЙ. Спросите про вкусы, модели одноразок и жидкостей, адрес или режим работы. Наличие и цену подтверждают в магазине. Покупка только лично, 18+.",
+        links: [],
+        actions: []
+      };
+    }
+
+    if (/дым|горит|возгоран|вздул|вспух|плавит/.test(q) || /сильный перегрев|очень горяч/.test(q)) {
+      return {
+        text: "Прекратите использование и зарядку, отключите устройство от питания, если это безопасно. Не вскрывайте аккумулятор. При дыме или возгорании отойдите и обратитесь в экстренные службы.",
+        links: [],
+        actions: []
+      };
+    }
+
+    if (/(беремен|несовершеннолет|вредн|зависим|здоровь|для здоровья|можно ли несовершеннолет)/.test(q)) {
+      return {
+        text: "Никотин вызывает зависимость и несёт риски для здоровья. Несовершеннолетним никотиновые изделия запрещены. При покупке в магазине ИНЕЙ проверяется возраст 18+. По вопросам здоровья лучше обратиться к медицинскому специалисту.",
+        links: [],
+        actions: []
+      };
+    }
+
+    var wantsAddress = /(где вы|где наход|как добрать|как проеха|адрес|режим работы|часы работы|график|во сколько|до скольки|когда открыт|когда работа)/.test(q);
+    var wantsDelivery = /(доставк|привез|курьер|отправ|пересыл)/.test(q);
+    var wantsRemote = /(онлайн.{0,12}(заказ|оплат|покуп)|оплат[аы].{0,12}онлайн|заказать онлайн|купить онлайн|интернет.?заказ)/.test(q);
+    var wantsPrice = /(цен[аыуе]|сколько стоит|поч[её]м|прайс|стоимость|наличи|в наличии|есть ли у вас(?! с ))/.test(q);
+    var wantsBuy = /(куп|заказ|оплат|корзин)/.test(q);
+    var listLiquids = /(какие|что|покажи|перечисли).{0,20}(жидкост|жиж)|\bжидкост.{0,12}есть|раздел жидкост/.test(q);
+    var listDevices = /(какие|что|покажи|перечисли).{0,24}(однораз|девайс|устройств|электрон)|какие бренды|что из однораз|одноразовые есть/.test(q);
+    var appBroken = /(не открыв|не загруж|белый экран|завис|не работает приложение|mini\s?app|ошибка приложения|кнопка не)/.test(q);
+    var charging = /(заряд|заряж|батаре|аккумулятор|кабел|\busb\b|type-?c|type c)/.test(q);
+    var leak = /(протек|теч[её]т|намок|пролив|попала жидкост|вытек)/.test(q);
+    var broken = /(не включ|сломал|ремонт|не тянет|не реагир|не пари)/.test(q);
+    var thanks = /^(спасибо|благодар|спс|thanks)\b/.test(q);
+
+    if (!catalog || (!(catalog.devices || []).length && !(catalog.liquids || []).length)) {
+      if (wantsAddress || wantsDelivery || wantsRemote || wantsBuy) {
+        return withMap([SHOP_BLOCK, "", NO_REMOTE].join("\n"));
+      }
+      return { text: "Каталог ещё загружается. Повторите вопрос через несколько секунд или спросите адрес магазина.", links: [], actions: [] };
+    }
+
+    var brands = matchBrands(catalog, raw);
+    var terms = detectFlavorTerms(raw);
+    var oneBrand = brands.length === 1 ? brands[0] : null;
+
+    if (appBroken && !brands.length && !terms.length && !listLiquids && !listDevices) {
+      return {
+        text: "Если Mini App не загружается: обновите Telegram, закройте приложение полностью и откройте его заново. Если проблема сохраняется, напишите, на каком экране она возникает и что именно показано.",
+        links: [],
+        actions: []
+      };
+    }
+
+    if (leak && !listLiquids && !brands.length) {
+      return {
+        text: "Не заряжайте устройство при попадании жидкости внутрь. Прекратите использование и обратитесь в сервис; не разбирайте аккумулятор самостоятельно.",
+        links: [],
+        actions: []
+      };
+    }
+
+    if (wantsAddress && !brands.length && !terms.length && !listLiquids && !listDevices) {
+      return withMap("Магазин ИНЕЙ: " + ADDRESS_LINE + ", " + HOURS_LINE + ".\n\n" + AGE_NOTE);
+    }
+
+    if (wantsDelivery || wantsRemote) {
+      var prefix = "";
+      if (oneBrand) prefix = describeBrand(oneBrand).text + "\n\n";
+      else if (brands.length > 1) prefix = describeMany(brands).text + "\n\n";
+      return withMap(prefix + NO_REMOTE + "\n\n" + SHOP_BLOCK, brands);
+    }
+
+    if (listLiquids && !oneBrand) return listSection(catalog, "liquids");
+    if (listDevices && !oneBrand) return listSection(catalog, "devices");
+
+    if (oneBrand && terms.length) {
+      var filtered = [];
+      var fls = oneBrand.brand.flavors || [];
+      for (i = 0; i < fls.length; i++) if (flavorMatches(fls[i], terms)) filtered.push(fls[i]);
+      var labels = terms.map(function (t) { return t.label; });
+      var t;
+      if (filtered.length) {
+        t = oneBrand.brand.name + ": вкусы с «" + labels.join(", ") + "» (" + filtered.length + "):\n\n" +
+          formatFlavorList(filtered, 20) + "\n\n" + STOCK_NOTE;
+      } else {
+        t = "У " + oneBrand.brand.name + " в каталоге нет вкусов с «" + labels.join(", ") + "».\n\n" + describeBrand(oneBrand).text;
+      }
+      if (wantsBuy || wantsPrice) t += "\n\n" + SHOP_BLOCK + "\n\n" + NO_REMOTE;
+      return wantsBuy || wantsPrice ? withMap(t, [oneBrand]) : { text: t, links: [], actions: actionsFor([oneBrand]) };
+    }
+
+    if (terms.length && (!brands.length || /что есть|что у вас|есть с |со вкусом|вкус(ы|ов)? с |подберите|найди|покажи.*вкус/.test(q))) {
+      var sr = searchFlavors(catalog, terms);
+      if (wantsBuy || wantsPrice) {
+        sr.text += "\n\n" + SHOP_BLOCK + "\n\n" + NO_REMOTE;
+        sr.links = [{ href: MAP_URL, label: "Открыть в Яндекс Картах" }];
+        if (sr.text.indexOf(MAP_URL) === -1) sr.text += "\n\nКарта: " + MAP_URL;
+      }
+      return sr;
+    }
+
+    if (oneBrand) {
+      var rec = describeBrand(oneBrand);
+      if (wantsBuy || wantsPrice) {
+        rec.text += "\n\n" + SHOP_BLOCK + "\n\n" + NO_REMOTE;
+        return withMap(rec.text, [oneBrand]);
+      }
+      if (charging) {
+        rec.text += "\n\nПо зарядке: проверьте совместимость кабеля и зарядного устройства с инструкцией производителя. Не заряжайте повреждённый, вздутый или перегревающийся аккумулятор.";
+      }
+      if (broken) {
+        rec.text += "\n\nОпишите индикаторы устройства. При повреждении, запахе гари или нагреве не пытайтесь включать его повторно; безопаснее обратиться в авторизованный сервис.";
+      }
+      return rec;
+    }
+
+    if (brands.length > 1) {
+      var many = describeMany(brands);
+      if (wantsBuy || wantsPrice) {
+        many.text += "\n\n" + SHOP_BLOCK + "\n\n" + NO_REMOTE;
+        return withMap(many.text, brands);
+      }
+      return many;
+    }
+
+    if (wantsBuy || wantsPrice) {
+      return withMap(SHOP_BLOCK + "\n\n" + NO_REMOTE + "\n\nМогу подсказать вкусы и модели из каталога. Напишите бренд или вкус, который ищете.");
+    }
+
+    if (charging) {
+      return {
+        text: "Проверьте совместимость кабеля и зарядного устройства с инструкцией производителя. Не заряжайте повреждённый, вздутый или перегревающийся аккумулятор. Напишите модель — подскажу, что указано в каталоге.",
+        links: [],
+        actions: []
+      };
+    }
+    if (broken) {
+      return {
+        text: "Опишите модель и индикаторы устройства. При повреждении, запахе гари или нагреве не пытайтесь включать его повторно; безопаснее обратиться в авторизованный сервис.",
+        links: [],
+        actions: []
+      };
+    }
+    if (thanks) {
+      return { text: "Пожалуйста! Если будет вопрос про вкусы, модель или адрес магазина — напишите сюда.", links: [], actions: [] };
+    }
+
+    return {
+      text: "Могу подсказать вкусы и модели из каталога ИНЕЙ, адрес и режим работы магазина, а также ответить на технические вопросы по зарядке и безопасности. Напишите бренд, вкус или уточните, что именно нужно.",
+      links: [],
+      actions: []
+    };
+  }
+
+  root.ineyConsultantAnswer = answer;
+  root.ineyConsultantMapUrl = MAP_URL;
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { answer: answer, mapUrl: MAP_URL };
+  }
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
     (function () {
       const panel = document.getElementById("consultant-panel");
       const messages = document.getElementById("consultant-messages");
       const input = document.getElementById("consultant-input");
-      let turn = 0;
-      function bubble(text, fromUser) {
+
+      function closeConsultantPanel() {
+        panel.classList.add("hidden");
+        panel.setAttribute("aria-hidden", "true");
+        const launch = document.getElementById("consultant-launch");
+        if (launch) launch.style.display = "block";
+      }
+      window.__ineyCloseConsultant = closeConsultantPanel;
+
+      function bindLink(a, href) {
+        a.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          try {
+            if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openLink) {
+              window.Telegram.WebApp.openLink(href);
+              return;
+            }
+          } catch (e) {}
+          window.open(href, "_blank", "noopener");
+        });
+      }
+
+      function bubble(payload, fromUser) {
         const node = document.createElement("div");
-        node.textContent = text;
-        node.style.cssText = "white-space:pre-wrap;overflow-wrap:anywhere;max-width:88%;align-self:" + (fromUser ? "flex-end" : "flex-start") + ";background:" + (fromUser ? "#315a80" : "#1a2738") + ";padding:12px 14px;border-radius:14px;line-height:1.5;font-size:15px";
+        node.style.cssText = "white-space:pre-wrap;overflow-wrap:anywhere;max-width:88%;align-self:" +
+          (fromUser ? "flex-end" : "flex-start") + ";background:" + (fromUser ? "#315a80" : "#1a2738") +
+          ";padding:12px 14px;border-radius:14px;line-height:1.5;font-size:15px";
+        if (fromUser) {
+          node.textContent = typeof payload === "string" ? payload : (payload && payload.text) || "";
+        } else {
+          var text = typeof payload === "string" ? payload : (payload && payload.text) || "";
+          var parts = String(text).split(/(https?:\/\/[^\s]+)/g);
+          for (var i = 0; i < parts.length; i++) {
+            var part = parts[i];
+            if (/^https?:\/\//.test(part)) {
+              var a = document.createElement("a");
+              a.href = part;
+              a.textContent = /yandex\.ru\/maps/.test(part) ? "Открыть в Яндекс Картах" : part;
+              a.style.cssText = "color:#9ec4e8;text-decoration:underline;";
+              a.rel = "noopener noreferrer";
+              bindLink(a, part);
+              node.appendChild(a);
+            } else {
+              node.appendChild(document.createTextNode(part));
+            }
+          }
+          var actions = payload && payload.actions;
+          if (actions && actions.length) {
+            var row = document.createElement("div");
+            row.style.cssText = "display:flex;flex-direction:column;gap:8px;margin-top:10px;";
+            actions.forEach(function (act) {
+              var b = document.createElement("button");
+              b.type = "button";
+              b.textContent = act.label;
+              b.style.cssText = "border:1px solid #65758a;background:#243447;color:#e8eef6;border-radius:10px;padding:10px 12px;font-size:14px;text-align:left;cursor:pointer;";
+              b.addEventListener("click", function () {
+                if (window.__ineyOpenBrand) window.__ineyOpenBrand(act.id);
+              });
+              row.appendChild(b);
+            });
+            node.appendChild(row);
+          }
+        }
         messages.appendChild(node);
         messages.scrollTop = messages.scrollHeight;
       }
-      function answer(question) {
-        const q = question.toLocaleLowerCase("ru-RU").replace(/ё/g,"е");
-        if (/привет|здравств|добрый|hello/.test(q)) return "Здравствуйте! Опишите вопрос: работа Mini App, зарядка, неисправность или безопасность.";
-        if (/не откры|не загру|белый экран|ошибк|завис|не работа|приложен|mini.?app|каталог|кнопк/.test(q)) return "Если Mini App не загружается: обновите Telegram, закройте приложение полностью и откройте его заново через /start. Если проблема сохраняется, напишите, на каком экране она возникает и что именно показано.";
-        if (/заряд|батаре|аккумулятор|кабел|usb/.test(q)) return "Проверьте совместимость кабеля и зарядного устройства с инструкцией производителя. Не заряжайте повреждённый, вздутый или перегревающийся аккумулятор. Уточните модель и симптом, чтобы разобрать техническую проблему.";
-        if (/перегрев|горяч|нагрев|дым|горит|вздул/.test(q)) return "Прекратите использование и зарядку, отключите устройство от питания, если это безопасно. Не вскрывайте аккумулятор. При дыме или возгорании отойдите и обратитесь в экстренные службы.";
-        if (/протек|течет|жидкост|намок/.test(q)) return "Не заряжайте устройство при попадании жидкости внутрь. Прекратите использование и обратитесь в сервис; не разбирайте аккумулятор самостоятельно.";
-        if (/не включ|сломал|ремонт|не тян|не реагир/.test(q)) return "Опишите модель и индикаторы устройства. При повреждении, запахе гари или нагреве не пытайтесь включать его повторно; безопаснее обратиться в авторизованный сервис.";
-        if (/никотин|здоров|вред|зависим|беремен|возраст|несовершеннолет/.test(q)) return "Никотин вызывает зависимость и несёт риски для здоровья. Несовершеннолетним никотиновые изделия запрещены. По вопросам здоровья лучше обратиться к медицинскому специалисту.";
-        if (/куп|заказ|достав|цен|скид|посовет|рекоменд|выбр|какой лучше/.test(q)) return "Я отвечаю на технические вопросы и вопросы безопасности, но не подбираю никотиновые изделия для покупки. Могу помочь разобраться в характеристиках устройства.";
-        if (/спасибо|благодар/.test(q)) return "Пожалуйста! Если появится технический вопрос, напишите его здесь.";
-        const variants = [
-          "Уточните, пожалуйста, название устройства и что именно происходит. Я помогу с технической диагностикой и безопасностью.",
-          "Чтобы ответить точнее, опишите проблему: что вы ожидали увидеть, что получилось и появилось ли сообщение об ошибке.",
-          "Я пока не распознал тему вопроса. Могу объяснить работу Mini App, зарядку, неполадки или меры безопасности. Опишите симптомы подробнее."
-        ];
-        return variants[(turn - 1) % variants.length];
-      }
-      bubble("Здравствуйте! Я информационный консультант ИНЕЙ. Задайте вопрос прямо здесь — переходить в чат Telegram не нужно.", false);
+
+      bubble("Здравствуйте! Я консультант магазина ИНЕЙ. Спросите про вкусы, модели одноразок и жидкостей, адрес или режим работы.", false);
+
       document.getElementById("consultant-form").addEventListener("submit", function (event) {
         event.preventDefault();
         const question = input.value.trim();
         if (!question) return;
         input.value = "";
         bubble(question, true);
-        turn++;
-        bubble(answer(question), false);
+        var cat = window.__ineyCatalog;
+        var ready = cat && ((cat.devices && cat.devices.length) || (cat.liquids && cat.liquids.length));
+        bubble(window.ineyConsultantAnswer(question, ready ? cat : null), false);
       });
-      document.getElementById("consultant-close").addEventListener("click", function () {
-        panel.classList.add("hidden");
-        panel.setAttribute("aria-hidden", "true");
-        const launch = document.getElementById("consultant-launch");
-        if (launch) launch.style.display = "block";
-      });
+
+      document.getElementById("consultant-close").addEventListener("click", closeConsultantPanel);
     })();
   </script>
   <script>
@@ -405,6 +1026,24 @@
       showView("flavors");
     }
 
+
+    window.__ineyOpenBrand = function (id) {
+      var brand = null, section = null;
+      var secs = ["devices", "liquids"];
+      for (var i = 0; i < secs.length; i++) {
+        var list = catalog[secs[i]] || [];
+        for (var j = 0; j < list.length; j++) {
+          if (list[j].id === id) { brand = list[j]; section = secs[i]; }
+        }
+      }
+      if (!brand) return;
+      if (typeof window.__ineyCloseConsultant === "function") window.__ineyCloseConsultant();
+      currentSection = section;
+      stack = ["home"];
+      renderBrands(section);
+      renderFlavors(brand);
+    };
+
     document.getElementById("age-yes").addEventListener("click", function () {
       haptic("medium");
       gate.classList.add("hidden");
@@ -428,7 +1067,7 @@
 
     fetch("catalog.json")
       .then(function (r) { return r.json(); })
-      .then(function (data) { catalog = data; })
+      .then(function (data) { catalog = data; window.__ineyCatalog = data; })
       .catch(function () {
         document.querySelector(".page").insertAdjacentHTML("beforeend",
           '<p id="loaderr">Не удалось загрузить каталог. Откройте приложение ещё раз чуть позже.</p>');
