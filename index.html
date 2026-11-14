@@ -120,7 +120,7 @@
 
     .flist { display: grid; gap: 8px; }
     .flavor {
-      display: grid; grid-template-columns: 64px 1fr; gap: 12px;
+      display: grid; grid-template-columns: 64px 1fr auto; gap: 12px;
       align-items: center; background: var(--card);
       border: 1px solid var(--line); border-radius: 14px; padding: 8px;
     }
@@ -140,6 +140,93 @@
       border: 1px solid var(--line); border-radius: 14px;
       padding: 13px 12px; background: rgba(183,199,214,0.14);
     }
+
+    .wish-toggle {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: rgba(18,26,40,0.72); border: 1px solid var(--line);
+      color: var(--silver); font-size: 20px; line-height: 1;
+    }
+    .wish-toggle.on {
+      color: var(--ice);
+      background: rgba(183,199,214,0.18);
+    }
+    .wish-open {
+      border: 1px solid var(--line);
+      background: rgba(183,199,214,0.18);
+      color: var(--ice);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    header.hero .wish-open {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      z-index: 2;
+    }
+    .bar .wish-open { margin-left: 8px; flex-shrink: 0; }
+
+    #wish-sheet {
+      position: fixed; inset: 0; z-index: 2000;
+      display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    #wish-sheet.hidden { display: none !important; }
+    .wish-backdrop {
+      position: absolute; inset: 0;
+      background: rgba(7,11,20,0.62);
+      border: 0; padding: 0; width: 100%; height: 100%;
+    }
+    .wish-card {
+      position: relative; z-index: 1;
+      background: #0d1420;
+      border: 1px solid var(--line);
+      border-radius: 20px 20px 0 0;
+      max-height: min(86vh, 760px);
+      display: flex; flex-direction: column;
+      padding: 16px 16px calc(18px + env(safe-area-inset-bottom));
+    }
+    .wish-toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .wish-toolbar h2 { margin: 0; font-size: 22px; font-weight: 500; }
+    .wish-toolbar .wish-close { margin-left: auto; }
+    .wish-body { overflow-y: auto; flex: 1; min-height: 80px; display: grid; gap: 14px; }
+    .wish-group h3 {
+      margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--silver);
+    }
+    .wish-item {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 14px; padding: 8px; margin-bottom: 8px;
+    }
+    .wish-item img, .wish-item .dot {
+      width: 48px; height: 48px; border-radius: 10px; object-fit: cover; background: #121a28; flex-shrink: 0;
+    }
+    .wish-item .dot { display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 16px; }
+    .wish-item strong { display: block; font-size: 15px; font-weight: 600; }
+    .wish-item em { display: block; margin-top: 3px; font-style: normal; color: var(--mute); font-size: 12px; }
+    .wish-remove {
+      border: 1px solid var(--line);
+      background: rgba(18,26,40,0.55);
+      color: var(--silver);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .wish-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .wish-actions button {
+      flex: 1; min-width: 42%;
+      padding: 12px; border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(183,199,214,0.18);
+    }
+    .wish-actions button:disabled { opacity: 0.45; cursor: default; }
+    .wish-actions .wish-clear {
+      background: rgba(18,26,40,0.55); color: var(--silver);
+    }
+    .wish-empty { color: var(--mute); text-align: center; padding: 28px 10px; margin: 0; }
+    .wish-foot { color: var(--mute); font-size: 12px; line-height: 1.45; margin: 14px 0 0; }
+
     #loaderr { color: var(--silver); padding: 20px; }
   </style>
 </head>
@@ -162,6 +249,7 @@
   <section id="app" class="hidden">
     <div id="home">
       <header class="hero">
+        <button class="wish-open" type="button" aria-controls="wish-sheet">Мой список (0)</button>
         <h1 class="serif">ИНЕЙ</h1>
         <p class="sub">Информационный каталог · 18+</p>
       </header>
@@ -186,6 +274,7 @@
         <button class="back" type="button" id="back-brands" aria-label="Назад">←</button>
         <h2 class="serif" id="brands-title">Бренды</h2>
         <span class="count" id="brands-count"></span>
+        <button class="wish-open" type="button" aria-controls="wish-sheet">Мой список (0)</button>
       </div>
       <div class="grid" id="brands-grid"></div>
       <p class="note">Наличие и цену уточняйте у консультанта.</p>
@@ -197,10 +286,28 @@
         <button class="back" type="button" id="back-flavors" aria-label="Назад">←</button>
         <h2 class="serif" id="flavors-title">Вкусы</h2>
         <span class="count" id="flavors-count"></span>
+        <button class="wish-open" type="button" aria-controls="wish-sheet">Мой список (0)</button>
       </div>
       <div class="flist" id="flavors-list"></div>
       <p class="note" id="flavors-note"></p>
       <a class="consult" href="https://t.me/Electroni_segaret_bot">Написать консультанту</a>
+    </div>
+  </section>
+
+  <section id="wish-sheet" class="hidden" aria-hidden="true" role="dialog" aria-labelledby="wish-title" data-iney="wish-list-memo">
+    <button type="button" id="wish-backdrop" class="wish-backdrop" aria-label="Закрыть список"></button>
+    <div class="wish-card">
+      <div class="wish-toolbar">
+        <h2 class="serif" id="wish-title">Мой список</h2>
+        <button class="back wish-close" type="button" id="wish-close" aria-label="Закрыть">×</button>
+      </div>
+      <div class="wish-body" id="wish-body"></div>
+      <div class="wish-actions">
+        <button type="button" id="wish-copy">Скопировать список</button>
+        <button type="button" id="wish-share">Поделиться</button>
+        <button type="button" id="wish-clear" class="wish-clear">Очистить</button>
+      </div>
+      <p class="wish-foot">Это ваш личный список для памяти. Покажите его продавцу в магазине. Наличие и цену уточняйте на месте. Продажа только лично, 18+. Москва, ул. Большая Юшуньская, 1А, корп. 4, ежедневно 10:00–19:00.</p>
     </div>
   </section>
 
@@ -671,8 +778,17 @@
     var leak = /(протек|теч[её]т|намок|пролив|попала жидкост|вытек)/.test(q);
     var broken = /(не включ|сломал|ремонт|не тянет|не реагир|не пари)/.test(q);
     var thanks = /^(спасибо|благодар|спс|thanks)\b/.test(q);
+    var mentionsWishlist = /(избранн|wishlist|закладк|мой список|личный список|в список|кнопк[аиуе ].{0,12}список|как (добавить|пользоваться|открыть|сохранить).{0,20}список)/.test(q)
+      || q === "список";
 
     if (!catalog || (!(catalog.devices || []).length && !(catalog.liquids || []).length)) {
+      if (mentionsWishlist) {
+        return {
+          text: "В каталоге есть «Мой список» — ваша личная памятка. Нажмите ☆ у вкуса, чтобы сохранить его. Откройте список кнопкой «Мой список», скопируйте или перешлите себе в «Избранное» Telegram и покажите продавцу в магазине. Это не заказ и не корзина: наличие и цену уточняйте на месте. Продажа только лично, 18+.",
+          links: [],
+          actions: [{ type: "wishlist", label: "Открыть мой список" }]
+        };
+      }
       if (wantsAddress || wantsDelivery || wantsRemote || wantsBuy) {
         return withMap([SHOP_BLOCK, "", NO_REMOTE].join("\n"));
       }
@@ -682,6 +798,14 @@
     var brands = matchBrands(catalog, raw);
     var terms = detectFlavorTerms(raw);
     var oneBrand = brands.length === 1 ? brands[0] : null;
+
+    if (mentionsWishlist || (q.indexOf("список") !== -1 && !listLiquids && !listDevices && !brands.length && !terms.length && !wantsBuy && !wantsPrice && !wantsDelivery && !wantsRemote)) {
+      return {
+        text: "В каталоге есть «Мой список» — ваша личная памятка. Нажмите ☆ у вкуса, чтобы сохранить его. Откройте список кнопкой «Мой список», скопируйте или перешлите себе в «Избранное» Telegram и покажите продавцу в магазине. Это не заказ и не корзина: наличие и цену уточняйте на месте. Продажа только лично, 18+.",
+        links: [],
+        actions: [{ type: "wishlist", label: "Открыть мой список" }]
+      };
+    }
 
     if (appBroken && !brands.length && !terms.length && !listLiquids && !listDevices) {
       return {
@@ -859,6 +983,11 @@
               b.textContent = act.label;
               b.style.cssText = "border:1px solid #65758a;background:#243447;color:#e8eef6;border-radius:10px;padding:10px 12px;font-size:14px;text-align:left;cursor:pointer;";
               b.addEventListener("click", function () {
+                if (act.type === "wishlist" && window.__ineyOpenWishlist) {
+                  if (window.__ineyCloseConsultant) window.__ineyCloseConsultant();
+                  window.__ineyOpenWishlist();
+                  return;
+                }
                 if (window.__ineyOpenBrand) window.__ineyOpenBrand(act.id);
               });
               row.appendChild(b);
@@ -1002,6 +1131,332 @@
       return "вкусов";
     }
 
+    /* iney-wishlist-v1 — personal memo only, no cart/checkout */
+    var WISH_KEY = "ineyWishlistV1";
+    var WISH_FOOT =
+      "Это ваш личный список для памяти. Покажите его продавцу в магазине. Наличие и цену уточняйте на месте. Продажа только лично, 18+. Москва, ул. Большая Юшуньская, 1А, корп. 4, ежедневно 10:00–19:00.";
+    var wishItems = [];
+    var wishTouched = false;
+
+    function wishCloudApi() {
+      try {
+        return tg && tg.CloudStorage &&
+          typeof tg.CloudStorage.getItem === "function" &&
+          typeof tg.CloudStorage.setItem === "function";
+      } catch (e) { return false; }
+    }
+
+    function wishLoadLocal() {
+      try {
+        var raw = localStorage.getItem(WISH_KEY);
+        var arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr.filter(wishValidItem) : [];
+      } catch (e) { return []; }
+    }
+
+    function wishValidItem(it) {
+      return it && typeof it === "object" && it.s && it.b && it.f && it.bn;
+    }
+
+    function wishId(it) {
+      return String(it.s) + "\t" + String(it.b) + "\t" + String(it.f);
+    }
+
+    function wishSaveLocal(items) {
+      try { localStorage.setItem(WISH_KEY, JSON.stringify(items)); } catch (e) {}
+    }
+
+    function wishSaveCloud(items) {
+      if (!wishCloudApi()) return;
+      try {
+        var payload = JSON.stringify(items);
+        if (payload.length > 4000) return;
+        tg.CloudStorage.setItem(WISH_KEY, payload, function () {});
+      } catch (e) {}
+    }
+
+    function wishPersist() {
+      wishSaveLocal(wishItems);
+      wishSaveCloud(wishItems);
+    }
+
+    function wishHas(section, brandId, flavorName) {
+      var id = String(section) + "\t" + String(brandId) + "\t" + String(flavorName);
+      for (var i = 0; i < wishItems.length; i++) {
+        if (wishId(wishItems[i]) === id) return true;
+      }
+      return false;
+    }
+
+    function wishToggle(item) {
+      if (!wishValidItem(item)) return;
+      wishTouched = true;
+      var id = wishId(item);
+      var next = [];
+      var found = false;
+      for (var i = 0; i < wishItems.length; i++) {
+        if (wishId(wishItems[i]) === id) { found = true; continue; }
+        next.push(wishItems[i]);
+      }
+      if (!found) next.push({ s: item.s, b: item.b, bn: item.bn, f: item.f, m: item.m || "" });
+      wishItems = next;
+      wishPersist();
+      refreshWishUI();
+      haptic("light");
+    }
+
+    function wishRemoveAt(id) {
+      wishTouched = true;
+      wishItems = wishItems.filter(function (it) { return wishId(it) !== id; });
+      wishPersist();
+      refreshWishUI();
+      haptic("light");
+    }
+
+    function wishClear() {
+      wishTouched = true;
+      wishItems = [];
+      wishPersist();
+      refreshWishUI();
+      haptic("medium");
+    }
+
+    function wishAskClear() {
+      if (!wishItems.length) return;
+      function go(ok) { if (ok) wishClear(); }
+      try {
+        if (tg && typeof tg.showConfirm === "function") {
+          tg.showConfirm("Очистить весь список?", go);
+          return;
+        }
+      } catch (e) {}
+      go(window.confirm("Очистить весь список?"));
+    }
+
+    function wishGroup(items) {
+      var groups = [];
+      var index = {};
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        var key = String(it.s) + "\t" + String(it.b) + "\t" + String(it.bn);
+        if (index[key] == null) {
+          index[key] = groups.length;
+          groups.push({ s: it.s, b: it.b, bn: it.bn, items: [] });
+        }
+        groups[index[key]].items.push(it);
+      }
+      return groups;
+    }
+
+    function wishPlainText(items) {
+      var lines = ["Мой список ИНЕЙ", ""];
+      var groups = wishGroup(items);
+      if (!groups.length) {
+        lines.push("Список пуст.");
+      } else {
+        for (var i = 0; i < groups.length; i++) {
+          var g = groups[i];
+          var kind = g.s === "liquids" ? "жидкости" : "одноразовые";
+          lines.push(g.bn + " (" + kind + ")");
+          for (var j = 0; j < g.items.length; j++) {
+            var it = g.items[j];
+            lines.push("• " + it.f + (it.m ? " — " + it.m : ""));
+          }
+          lines.push("");
+        }
+      }
+      lines.push(WISH_FOOT);
+      return lines.join("\n");
+    }
+
+    function wishLookupPhoto(it) {
+      var list = (catalog && catalog[it.s]) || [];
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id === it.b || list[i].name === it.bn) {
+          var fls = list[i].flavors || [];
+          for (var j = 0; j < fls.length; j++) {
+            if (fls[j].name === it.f && fls[j].photo) return fls[j].photo;
+          }
+          if (list[i].photo) return list[i].photo;
+        }
+      }
+      return "";
+    }
+
+    function wishCopyText(text, done) {
+      function fallback() {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.cssText = "position:fixed;left:-9999px;top:0;";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          done(!!ok);
+        } catch (e) { done(false); }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+      } else fallback();
+    }
+
+    function wishShare(text) {
+      var url = "https://t.me/share/url?text=" + encodeURIComponent(text);
+      try {
+        if (tg && typeof tg.openTelegramLink === "function") {
+          tg.openTelegramLink(url);
+          return;
+        }
+      } catch (e) {}
+      window.open(url, "_blank", "noopener");
+    }
+
+    function refreshWishButtons() {
+      var n = wishItems.length;
+      var label = "Мой список (" + n + ")";
+      document.querySelectorAll(".wish-open").forEach(function (btn) {
+        btn.textContent = label;
+        btn.setAttribute("data-count", String(n));
+      });
+      var copyBtn = document.getElementById("wish-copy");
+      var shareBtn = document.getElementById("wish-share");
+      var clearBtn = document.getElementById("wish-clear");
+      if (copyBtn) copyBtn.disabled = n === 0;
+      if (shareBtn) shareBtn.disabled = n === 0;
+      if (clearBtn) clearBtn.disabled = n === 0;
+    }
+
+    function renderWishSheet() {
+      var body = document.getElementById("wish-body");
+      if (!body) return;
+      body.innerHTML = "";
+      if (!wishItems.length) {
+        var empty = document.createElement("p");
+        empty.className = "wish-empty";
+        empty.textContent = "Список пуст. Нажмите ☆ у вкуса, чтобы сохранить его сюда. Это личная памятка, не заказ.";
+        body.appendChild(empty);
+        refreshWishButtons();
+        return;
+      }
+      var groups = wishGroup(wishItems);
+      for (var i = 0; i < groups.length; i++) {
+        var g = groups[i];
+        var box = document.createElement("div");
+        box.className = "wish-group";
+        var h = document.createElement("h3");
+        var kind = g.s === "liquids" ? "жидкости" : "одноразовые";
+        h.textContent = g.bn + " · " + kind;
+        box.appendChild(h);
+        for (var j = 0; j < g.items.length; j++) {
+          (function (it) {
+            var row = document.createElement("div");
+            row.className = "wish-item";
+            var photo = wishLookupPhoto(it);
+            if (photo) {
+              var img = document.createElement("img");
+              img.src = photo;
+              img.alt = "";
+              row.appendChild(img);
+            } else {
+              var dot = document.createElement("div");
+              dot.className = "dot serif";
+              dot.textContent = initials(it.f || it.bn);
+              row.appendChild(dot);
+            }
+            var info = document.createElement("div");
+            info.style.flex = "1";
+            info.style.minWidth = "0";
+            var strong = document.createElement("strong");
+            strong.textContent = it.f;
+            info.appendChild(strong);
+            if (it.m) {
+              var em = document.createElement("em");
+              em.textContent = it.m;
+              info.appendChild(em);
+            }
+            row.appendChild(info);
+            var rm = document.createElement("button");
+            rm.type = "button";
+            rm.className = "wish-remove";
+            rm.setAttribute("aria-label", "Убрать " + it.f);
+            rm.textContent = "Убрать";
+            rm.addEventListener("click", function () { wishRemoveAt(wishId(it)); });
+            row.appendChild(rm);
+            box.appendChild(row);
+          })(g.items[j]);
+        }
+        body.appendChild(box);
+      }
+      refreshWishButtons();
+    }
+
+    function refreshWishToggles() {
+      document.querySelectorAll(".wish-toggle").forEach(function (btn) {
+        var on = wishHas(btn.getAttribute("data-s"), btn.getAttribute("data-b"), btn.getAttribute("data-f"));
+        btn.classList.toggle("on", on);
+        btn.textContent = on ? "★" : "☆";
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        btn.setAttribute("aria-label", on ? "Убрать из списка" : "В список");
+      });
+    }
+
+    function refreshWishUI() {
+      refreshWishButtons();
+      refreshWishToggles();
+      var sheet = document.getElementById("wish-sheet");
+      if (sheet && !sheet.classList.contains("hidden")) renderWishSheet();
+    }
+
+    function openWishSheet() {
+      var sheet = document.getElementById("wish-sheet");
+      if (!sheet) return;
+      renderWishSheet();
+      sheet.classList.remove("hidden");
+      sheet.setAttribute("aria-hidden", "false");
+      var launch = document.getElementById("consultant-launch");
+      if (launch) launch.style.display = "none";
+    }
+
+    function closeWishSheet() {
+      var sheet = document.getElementById("wish-sheet");
+      if (!sheet) return;
+      sheet.classList.add("hidden");
+      sheet.setAttribute("aria-hidden", "true");
+      var panel = document.getElementById("consultant-panel");
+      var launch = document.getElementById("consultant-launch");
+      if (launch && (!panel || panel.classList.contains("hidden"))) launch.style.display = "block";
+    }
+
+    window.__ineyOpenWishlist = function () {
+      if (typeof window.__ineyCloseConsultant === "function") window.__ineyCloseConsultant();
+      openWishSheet();
+    };
+
+    wishItems = wishLoadLocal();
+    if (wishCloudApi()) {
+      try {
+        tg.CloudStorage.getItem(WISH_KEY, function (err, value) {
+          if (wishTouched) { wishSaveCloud(wishItems); return; }
+          if (err || value == null || value === "") return;
+          try {
+            var arr = JSON.parse(value);
+            if (!Array.isArray(arr)) return;
+            var map = {};
+            var i;
+            for (i = 0; i < wishItems.length; i++) if (wishValidItem(wishItems[i])) map[wishId(wishItems[i])] = wishItems[i];
+            for (i = 0; i < arr.length; i++) if (wishValidItem(arr[i])) map[wishId(arr[i])] = arr[i];
+            var merged = [];
+            for (var k in map) if (Object.prototype.hasOwnProperty.call(map, k)) merged.push(map[k]);
+            wishItems = merged;
+            wishSaveLocal(wishItems);
+            refreshWishUI();
+          } catch (e) {}
+        });
+      } catch (e) {}
+    }
+
     function renderFlavors(brand) {
       document.getElementById("flavors-title").textContent = brand.name;
       document.getElementById("flavors-count").textContent = brand.flavors.length;
@@ -1020,6 +1475,28 @@
         row.innerHTML = thumb + "<div><strong>" + fl.name + "</strong>" +
           (fl.meta ? "<em>" + fl.meta + "</em>" : (brand.meta ? "<em>" + brand.meta + "</em>" : "")) +
           "</div>";
+        var tog = document.createElement("button");
+        tog.type = "button";
+        tog.className = "wish-toggle";
+        tog.setAttribute("data-s", currentSection || "");
+        tog.setAttribute("data-b", brand.id || brand.name);
+        tog.setAttribute("data-f", fl.name);
+        var on = wishHas(currentSection, brand.id || brand.name, fl.name);
+        tog.classList.toggle("on", on);
+        tog.textContent = on ? "★" : "☆";
+        tog.setAttribute("aria-pressed", on ? "true" : "false");
+        tog.setAttribute("aria-label", on ? "Убрать из списка" : "В список");
+        tog.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          wishToggle({
+            s: currentSection,
+            b: brand.id || brand.name,
+            bn: brand.name,
+            f: fl.name,
+            m: fl.meta || brand.meta || ""
+          });
+        });
+        row.appendChild(tog);
         box.appendChild(row);
       });
       if (stack[stack.length - 1] !== "flavors") stack.push("flavors");
@@ -1043,6 +1520,28 @@
       renderBrands(section);
       renderFlavors(brand);
     };
+
+    document.querySelectorAll(".wish-open").forEach(function (btn) {
+      btn.addEventListener("click", function () { haptic("light"); openWishSheet(); });
+    });
+    document.getElementById("wish-close").addEventListener("click", closeWishSheet);
+    document.getElementById("wish-backdrop").addEventListener("click", closeWishSheet);
+    document.getElementById("wish-copy").addEventListener("click", function () {
+      if (!wishItems.length) return;
+      wishCopyText(wishPlainText(wishItems), function (ok) {
+        var b = document.getElementById("wish-copy");
+        if (!b) return;
+        var prev = "Скопировать список";
+        b.textContent = ok ? "Скопировано" : "Не удалось скопировать";
+        setTimeout(function () { b.textContent = prev; }, 1600);
+      });
+    });
+    document.getElementById("wish-share").addEventListener("click", function () {
+      if (!wishItems.length) return;
+      wishShare(wishPlainText(wishItems));
+    });
+    document.getElementById("wish-clear").addEventListener("click", wishAskClear);
+    refreshWishButtons();
 
     document.getElementById("age-yes").addEventListener("click", function () {
       haptic("medium");
