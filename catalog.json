@@ -800,7 +800,7 @@
           "name": "Sakura Berry Peach Ice"
         }
       ],
-      "photo": "https://www.lostmaryofficial.co.uk/wp-content/uploads/2026/08/images-1.jpg"
+      "photo": "https://d3eye3cs3prop8.cloudfront.net/products/bm16000/p1-m.jpg"
     },
     {
       "id": "dura9000",
@@ -1070,14 +1070,85 @@
       "id": "mo30000",
       "name": "Lost Mary MO30000",
       "meta": "перезаряжаемое устройство",
-      "source": "https://tabak-market.ru/category/elektronnye-sigarety/lost-mary/lost-mary-mo-30-000/",
+      "source": "https://www.lostmary.ru/product/mo30000.html",
       "flavors": [
         {
-          "name": "Вишня лайм",
-          "meta": "перезаряжаемое устройство"
+          "name": "Кислый Ананас Лёд",
+          "meta": "до 30 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/mo30000/p7/flavor_1.jpg"
+        },
+        {
+          "name": "Киви Маракуйя Гуава",
+          "meta": "до 30 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/mo30000/p7/flavor_2.jpg"
+        },
+        {
+          "name": "Грушевый Лимонад",
+          "meta": "до 30 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/mo30000/p7/flavor_3.jpg"
+        },
+        {
+          "name": "Вишня",
+          "meta": "до 30 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/mo30000/p7/flavor_4.jpg"
+        },
+        {
+          "name": "Ледяной Арбуз",
+          "meta": "до 30 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/mo30000/p7/flavor_5.jpg"
+        },
+        {
+          "name": "Вишня Лайм",
+          "meta": "до 30 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/mo30000/p7/flavor_6.jpg"
+        },
+        {
+          "name": "Горная Мята",
+          "meta": "до 30 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/mo30000/p7/flavor_7.jpg"
+        },
+        {
+          "name": "Клубника Киви",
+          "meta": "до 30 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/mo30000/p7/flavor_8.jpg"
+        },
+        {
+          "name": "Черника Малина Лёд",
+          "meta": "до 30 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/mo30000/p7/flavor_9.jpg"
+        },
+        {
+          "name": "Кислый Виноград Лёд",
+          "meta": "до 30 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/mo30000/p7/flavor_10.jpg"
+        },
+        {
+          "name": "Манго Ягоды",
+          "meta": "до 30 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/mo30000/p7/flavor_11.jpg"
+        },
+        {
+          "name": "Кислый Лимон Грейпфрут",
+          "meta": "до 30 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/mo30000/p7/flavor_12.jpg"
+        },
+        {
+          "name": "Кислая Клубника Питайя",
+          "meta": "до 30 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/mo30000/p7/flavor_13.jpg"
+        },
+        {
+          "name": "Яблоко Гуава",
+          "meta": "до 30 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/mo30000/p7/flavor_14.jpg"
+        },
+        {
+          "name": "Гранатовый Всплеск",
+          "meta": "до 30 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/mo30000/p7/flavor_15.jpg"
         }
       ],
-      "incomplete": true
+      "photo": "https://d3eye3cs3prop8.cloudfront.net/products/mo30000/p3/p3_product.png"
     },
     {
       "id": "waka",
@@ -1165,131 +1236,350 @@
           "name": "Watermelon Cherry",
           "meta": "до 20 000 затяжек"
         }
-      ]
+      ],
+      "photo": "https://cdn.shopify.com/s/files/1/0855/7762/9997/files/a22c1331b84077f4845a85c400ee76e5_8c4d7ce7-2eb1-4989-b3f8-a34708812d61.png?v=1716887988"
     },
     {
       "id": "xice",
-      "name": "Lost Mary X-Ice Pod",
+      "name": "Lost Mary X-Link Ice",
       "meta": "20 000  ·  регулируемый холодок",
-      "source": "user stock + public listings",
+      "source": "https://chillvape.ru/catalog/kapsuly-i-kartridzhi/lost-mary/lost-mary-x-link-ice-20000/",
       "flavors": [
         {
           "name": "Гранат ананас",
-          "meta": "20 000  ·  регулируемый холодок"
+          "meta": "до 20 000 затяжек"
+        },
+        {
+          "name": "Ананас гуава",
+          "meta": "до 20 000 затяжек"
+        },
+        {
+          "name": "Кислая черника лёд",
+          "meta": "до 20 000 затяжек"
+        },
+        {
+          "name": "Клюква чёрная смородина",
+          "meta": "до 20 000 затяжек"
+        },
+        {
+          "name": "Кокосовая вода",
+          "meta": "до 20 000 затяжек"
+        },
+        {
+          "name": "Горная мята",
+          "meta": "до 20 000 затяжек"
+        },
+        {
+          "name": "Чёрная мята",
+          "meta": "до 20 000 затяжек"
+        },
+        {
+          "name": "Яблоко чёрная смородина",
+          "meta": "до 20 000 затяжек"
+        },
+        {
+          "name": "Виноград дыня",
+          "meta": "до 20 000 затяжек"
+        },
+        {
+          "name": "Персик ягода",
+          "meta": "до 20 000 затяжек"
         }
-      ],
-      "incomplete": true
+      ]
     },
     {
       "id": "vozol",
       "name": "VOZOL Gear Power",
       "meta": "eco 20 000  ·  power 12 000",
-      "source": "https://www.eewholesalevape.com/products/VOZOL-Gear-Power-20000-Puffs-20k-Flavors-Rechargeable-Disposable-Vape",
+      "source": "https://chillvape.ru/catalog/odnorazovye-elektronnye-sigarety/vozol/vozol-gear-power-20000/",
       "flavors": [
         {
-          "name": "Манго ананас грейпфрут"
+          "name": "Манго ананас грейпфрут",
+          "meta": "eco 20 000  ·  power 12 000"
         },
         {
-          "name": "Blue Mojito"
+          "name": "Алоэ виноград",
+          "meta": "eco 20 000  ·  power 12 000",
+          "photo": "https://chillvape.ru/upload/webp/80/upload/iblock/321/q2hywz25uzr29i2qc6wbjoqb7cauar5d.webp"
         },
         {
-          "name": "Blue Razz Ice"
+          "name": "Арбуз со льдом",
+          "meta": "eco 20 000  ·  power 12 000"
         },
         {
-          "name": "Blueberry Storm"
+          "name": "Бузина грейпфрут",
+          "meta": "eco 20 000  ·  power 12 000",
+          "photo": "https://chillvape.ru/upload/webp/80/upload/iblock/e3d/06pfx0fwcvokvfh3ylt91vgju1f046jh.webp"
         },
         {
-          "name": "Caribbean Juice"
+          "name": "Виноград со льдом",
+          "meta": "eco 20 000  ·  power 12 000",
+          "photo": "https://chillvape.ru/upload/webp/80/upload/iblock/fd7/lkzgbw2vo6683ghl3wrvs0hnqelp3x3m.webp"
         },
         {
-          "name": "Cherry Berry Ice"
+          "name": "Вишневый лимонад",
+          "meta": "eco 20 000  ·  power 12 000",
+          "photo": "https://chillvape.ru/upload/iblock/092/t2wqnowqef6wxvwteexo986naivaa2ta.png"
         },
         {
-          "name": "Cherry Lemonade"
+          "name": "Вишня Лайм",
+          "meta": "eco 20 000  ·  power 12 000",
+          "photo": "https://chillvape.ru/upload/webp/80/upload/iblock/eb0/6mnw5sv40lkmn9ttvm8yci178tdrh25e.webp"
         },
         {
-          "name": "Cool Mint"
+          "name": "Вишня ягоды со льдом",
+          "meta": "eco 20 000  ·  power 12 000"
         },
         {
-          "name": "Double Apple Ice"
+          "name": "Двойное яблоко лёд",
+          "meta": "eco 20 000  ·  power 12 000",
+          "photo": "https://chillvape.ru/upload/webp/80/upload/iblock/049/bqtkf0xrbk4fjdkng8a7aqr8nevbfcpt.webp"
         },
         {
-          "name": "Dragon Fruit"
+          "name": "Клубника арбуз",
+          "meta": "eco 20 000  ·  power 12 000",
+          "photo": "https://chillvape.ru/upload/webp/80/upload/iblock/382/burfvkhbbkegbcg4dp5xgj2pyu60tm64.webp"
         },
         {
-          "name": "Banana Cherry"
+          "name": "Клубника киви",
+          "meta": "eco 20 000  ·  power 12 000",
+          "photo": "https://chillvape.ru/upload/webp/80/upload/iblock/cdd/e4w3og9zcb64fbcunki1to5qqpqxnuu3.webp"
         },
         {
-          "name": "Grape Ice"
+          "name": "Клубника манго",
+          "meta": "eco 20 000  ·  power 12 000",
+          "photo": "https://chillvape.ru/upload/webp/80/upload/iblock/710/nh8b2m2idde9v23621k5f2xyazzmitku.webp"
         },
         {
-          "name": "Lemon Lime"
+          "name": "Клубника пина колада",
+          "meta": "eco 20 000  ·  power 12 000"
         },
         {
-          "name": "Lemon Mint"
+          "name": "Кола со льдом",
+          "meta": "eco 20 000  ·  power 12 000",
+          "photo": "https://chillvape.ru/upload/webp/80/upload/iblock/8dc/bmz09yjzv4co4mzup656tduzetl5lvdo.webp"
         },
         {
-          "name": "Mango Ice"
+          "name": "Лимон лайм",
+          "meta": "eco 20 000  ·  power 12 000"
         },
         {
-          "name": "Mango Pineapple"
+          "name": "Малина арбуз",
+          "meta": "eco 20 000  ·  power 12 000",
+          "photo": "https://chillvape.ru/upload/webp/80/upload/iblock/e8b/9ym73w1nib31qliydt3b795lbqljd4u8.webp"
         },
         {
-          "name": "Grapefruit"
+          "name": "Манго лёд",
+          "meta": "eco 20 000  ·  power 12 000",
+          "photo": "https://chillvape.ru/upload/webp/80/upload/iblock/8dd/emuu9tnlbcd3qucd5jyxdeqsvazqtdh3.webp"
         },
         {
-          "name": "Mexican Mango Ice"
+          "name": "Персик лёд",
+          "meta": "eco 20 000  ·  power 12 000",
+          "photo": "https://chillvape.ru/upload/webp/80/upload/iblock/459/krwdbe90toc0qaeju200rb3zldxoy5uh.webp"
         },
         {
-          "name": "Mixed Berries"
+          "name": "Питахайя банан вишня",
+          "meta": "eco 20 000  ·  power 12 000",
+          "photo": "https://chillvape.ru/upload/iblock/74b/e61ykrkdnlh4u5728nc256nmjyxxf4s2.png"
         },
         {
-          "name": "Peach Ice"
+          "name": "Смешанные ягоды",
+          "meta": "eco 20 000  ·  power 12 000",
+          "photo": "https://chillvape.ru/upload/iblock/cb0/pbieh21d68l28npe0c5mgydqbhah5xwz.jpg"
         },
         {
-          "name": "Raspberry Watermelon"
+          "name": "Черника Клюква Вишня",
+          "meta": "eco 20 000  ·  power 12 000",
+          "photo": "https://chillvape.ru/upload/iblock/a90/q9rtang69i10678grsuc92y1io7om0fb.jpg"
         },
         {
-          "name": "Strawberry Kiwi"
+          "name": "Черника кислая малина",
+          "meta": "eco 20 000  ·  power 12 000"
         },
         {
-          "name": "Strawberry Mango"
+          "name": "Черника лёд",
+          "meta": "eco 20 000  ·  power 12 000",
+          "photo": "https://chillvape.ru/upload/webp/80/upload/iblock/950/vn9dovdskxhytb0j6nv3hg1232wn0zcl.webp"
         },
         {
-          "name": "Strawberry Watermelon"
+          "name": "Черничный мохито",
+          "meta": "eco 20 000  ·  power 12 000"
         },
         {
-          "name": "Tobacco"
-        },
-        {
-          "name": "Watermelon Ice"
+          "name": "Черничный шторм",
+          "meta": "eco 20 000  ·  power 12 000",
+          "photo": "https://chillvape.ru/upload/webp/80/upload/iblock/97d/ys98xcovdstbrwzt0meoammo1uy5iqe6.webp"
         }
-      ]
+      ],
+      "photo": "https://chillvape.ru/upload/webp/80/upload/iblock/710/nh8b2m2idde9v23621k5f2xyazzmitku.webp"
     },
     {
       "id": "xland",
       "name": "XLAND 15000",
       "meta": "Powered by WAKA  ·  до 15 000 затяжек",
-      "source": "user stock",
+      "source": "https://cis.wakavaping.com/products/xland-15000",
       "flavors": [
         {
+          "name": "Арбуз",
+          "meta": "до 15 000 затяжек",
+          "photo": "https://cdn.shopify.com/s/files/1/0855/7762/9997/files/a25c7b90d955c3d0f1a9121e122f2671.png?v=1732609719"
+        },
+        {
+          "name": "Груша Лимон",
+          "meta": "до 15 000 затяжек",
+          "photo": "https://cdn.shopify.com/s/files/1/0855/7762/9997/files/f364dbe09de25daa123041b1e6edfcb1.png?v=1732609735"
+        },
+        {
+          "name": "Ежевика Черника Малина",
+          "meta": "до 15 000 затяжек",
+          "photo": "https://cdn.shopify.com/s/files/1/0855/7762/9997/files/d59f68ac4d74a380d153ae30cbd6ba4d.png?v=1732609748"
+        },
+        {
           "name": "Зелёный виноград",
-          "meta": "Powered by WAKA  ·  до 15 000 затяжек"
+          "meta": "до 15 000 затяжек",
+          "photo": "https://cdn.shopify.com/s/files/1/0855/7762/9997/files/452d4aa2dde8b57bc37f8a4c35d3411f.png?v=1732609763"
+        },
+        {
+          "name": "Кактус Лимон",
+          "meta": "до 15 000 затяжек",
+          "photo": "https://cdn.shopify.com/s/files/1/0855/7762/9997/files/107c645c3b7eddb65e43524ac4b8bf23.png?v=1732609779"
+        },
+        {
+          "name": "Кислое Яблоко",
+          "meta": "до 15 000 затяжек",
+          "photo": "https://cdn.shopify.com/s/files/1/0855/7762/9997/files/c908fd9317c46203ef77648336b6fc64.png?v=1732609923"
+        },
+        {
+          "name": "Кислый мармелад",
+          "meta": "до 15 000 затяжек",
+          "photo": "https://cdn.shopify.com/s/files/1/0855/7762/9997/files/19aec6258eacca5145bdf9d99bd3883a.png?v=1732610037"
+        },
+        {
+          "name": "Клубника Киви",
+          "meta": "до 15 000 затяжек",
+          "photo": "https://cdn.shopify.com/s/files/1/0855/7762/9997/files/fe0bcf6bc6af02510c90403686f452b2.png?v=1732610058"
+        },
+        {
+          "name": "Клубника Малина",
+          "meta": "до 15 000 затяжек",
+          "photo": "https://cdn.shopify.com/s/files/1/0855/7762/9997/files/512d5ab2974a7a21f82cb62bfbe9fdfc.png?v=1732610076"
+        },
+        {
+          "name": "Клюква Лимон",
+          "meta": "до 15 000 затяжек",
+          "photo": "https://cdn.shopify.com/s/files/1/0855/7762/9997/files/e88cb84d6439704feff64da2e77d6621.png?v=1732610095"
+        },
+        {
+          "name": "Лимонад Кислая Ягода",
+          "meta": "до 15 000 затяжек",
+          "photo": "https://cdn.shopify.com/s/files/1/0855/7762/9997/files/c87e828b8034b84f503751adfa64c142.png?v=1732610116"
+        },
+        {
+          "name": "Морская Соль Лимон",
+          "meta": "до 15 000 затяжек",
+          "photo": "https://cdn.shopify.com/s/files/1/0855/7762/9997/files/0f3bfc66052b8af3b619bdb04274dc7c.png?v=1732610135"
+        },
+        {
+          "name": "Мята",
+          "meta": "до 15 000 затяжек",
+          "photo": "https://cdn.shopify.com/s/files/1/0855/7762/9997/files/6f3a16f1866757f5f7528305eb58d994.png?v=1732610151"
+        },
+        {
+          "name": "Огурец Ледяной Лайм",
+          "meta": "до 15 000 затяжек",
+          "photo": "https://cdn.shopify.com/s/files/1/0855/7762/9997/files/bc248ca6ceeb6e0c64f10930fa5646ae.png?v=1732610168"
+        },
+        {
+          "name": "Сакура Виноград",
+          "meta": "до 15 000 затяжек",
+          "photo": "https://cdn.shopify.com/s/files/1/0855/7762/9997/files/40d279615a6df0083c28fd998796d025.png?v=1732610209"
+        },
+        {
+          "name": "Тройная ягода",
+          "meta": "до 15 000 затяжек",
+          "photo": "https://cdn.shopify.com/s/files/1/0855/7762/9997/files/398f2c630bf3ec018600656c26a06fb6.png?v=1732610221"
+        },
+        {
+          "name": "Черника Малина",
+          "meta": "до 15 000 затяжек",
+          "photo": "https://cdn.shopify.com/s/files/1/0855/7762/9997/files/33b367d6abbdf4f34f89124bb456d368.png?v=1732610236"
+        },
+        {
+          "name": "Ягоды Виноград",
+          "meta": "до 15 000 затяжек",
+          "photo": "https://cdn.shopify.com/s/files/1/0855/7762/9997/files/b12bd1b18df22fe934bee2defc00b3d9.png?v=1732610250"
         }
       ],
-      "incomplete": true
+      "photo": "https://cdn.shopify.com/s/files/1/0855/7762/9997/files/452d4aa2dde8b57bc37f8a4c35d3411f.png?v=1732609763"
     },
     {
       "id": "geekbar911",
       "name": "Geek Bar 911",
-      "meta": "на упаковке: обычный режим",
-      "source": "user stock",
+      "meta": "до 18 000 затяжек  ·  2 режима",
+      "source": "https://xn--80adiofecevfafgteden4poa.xn--p1ai/brend/geek-bar",
       "flavors": [
         {
-          "name": "Манго персик арбуз"
+          "name": "Манго персик арбуз",
+          "meta": "до 18 000 затяжек"
+        },
+        {
+          "name": "Черника холодок",
+          "meta": "до 18 000 затяжек"
+        },
+        {
+          "name": "Арбуз холодок",
+          "meta": "до 18 000 затяжек"
+        },
+        {
+          "name": "Сочный персик холодок",
+          "meta": "до 18 000 затяжек"
+        },
+        {
+          "name": "Тройная дыня холодок",
+          "meta": "до 18 000 затяжек"
+        },
+        {
+          "name": "Кислое яблоко холодок",
+          "meta": "до 18 000 затяжек"
+        },
+        {
+          "name": "Виноград холодок",
+          "meta": "до 18 000 затяжек"
+        },
+        {
+          "name": "Клубника арбуз холодок",
+          "meta": "до 18 000 затяжек"
+        },
+        {
+          "name": "Клубника банан",
+          "meta": "до 18 000 затяжек"
+        },
+        {
+          "name": "Микс ягод холодок",
+          "meta": "до 18 000 затяжек"
+        },
+        {
+          "name": "Виноград малина холодок",
+          "meta": "до 18 000 затяжек"
+        },
+        {
+          "name": "Киви маракуйя",
+          "meta": "до 18 000 затяжек"
+        },
+        {
+          "name": "Вишня лимон персик",
+          "meta": "до 18 000 затяжек"
+        },
+        {
+          "name": "Клубника манго холодок",
+          "meta": "до 18 000 затяжек"
+        },
+        {
+          "name": "Клюква холодок",
+          "meta": "до 18 000 затяжек"
         }
-      ],
-      "incomplete": true
+      ]
     },
     {
       "id": "blush23000",
@@ -1404,14 +1694,110 @@
       "id": "os25000",
       "name": "Lost Mary OS25000",
       "meta": "до 25 000 затяжек  ·  20 мг/мл",
-      "source": "user stock + public listings",
+      "source": "https://www.lostmary.ru/product/os25000.html",
       "flavors": [
         {
-          "name": "Ледяной виноград",
-          "meta": "до 25 000 затяжек  ·  20 мг/мл"
+          "name": "Ананас Апельсин",
+          "meta": "до 25 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/OS25000_ru/p5/flavors/p5_flavor_1.png"
+        },
+        {
+          "name": "Вишня Лимон",
+          "meta": "до 25 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/OS25000_ru/p5/flavors/p5_flavor_2.png"
+        },
+        {
+          "name": "Вишня Малина Лайм",
+          "meta": "до 25 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/OS25000_ru/p5/flavors/p5_flavor_3.png"
+        },
+        {
+          "name": "Горная Мята",
+          "meta": "до 25 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/OS25000_ru/p5/flavors/p5_flavor_4.png"
+        },
+        {
+          "name": "Гранатовый Сок",
+          "meta": "до 25 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/OS25000_ru/p5/flavors/p5_flavor_5.png"
+        },
+        {
+          "name": "Грушевый Лимонад",
+          "meta": "до 25 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/OS25000_ru/p5/flavors/p5_flavor_6.png"
+        },
+        {
+          "name": "Кислая Ежевика Лёд",
+          "meta": "до 25 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/OS25000_ru/p5/flavors/p5_flavor_7.png"
+        },
+        {
+          "name": "Кислая Малина",
+          "meta": "до 25 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/OS25000_ru/p5/flavors/p5_flavor_8.png"
+        },
+        {
+          "name": "Кислое Яблоко Лёд",
+          "meta": "до 25 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/OS25000_ru/p5/flavors/p5_flavor_9.png"
+        },
+        {
+          "name": "Кислый Виноград Лёд",
+          "meta": "до 25 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/OS25000_ru/p5/flavors/p5_flavor_10.png"
+        },
+        {
+          "name": "Клубника Арбуз",
+          "meta": "до 25 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/OS25000_ru/p5/flavors/p5_flavor_11.png"
+        },
+        {
+          "name": "Клубника Грейпфрут",
+          "meta": "до 25 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/OS25000_ru/p5/flavors/p5_flavor_12.png"
+        },
+        {
+          "name": "Клубника Киви",
+          "meta": "до 25 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/OS25000_ru/p5/flavors/p5_flavor_13.png"
+        },
+        {
+          "name": "Ледяной Арбуз",
+          "meta": "до 25 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/OS25000_ru/p5/flavors/p5_flavor_14.png"
+        },
+        {
+          "name": "Ледяной Виноград",
+          "meta": "до 25 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/OS25000_ru/p5/flavors/p5_flavor_15.png"
+        },
+        {
+          "name": "Лимон Лайм",
+          "meta": "до 25 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/OS25000_ru/p5/flavors/p5_flavor_16.png"
+        },
+        {
+          "name": "Перечная Мята",
+          "meta": "до 25 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/OS25000_ru/p5/flavors/p5_flavor_17.png"
+        },
+        {
+          "name": "Тропическое Манго",
+          "meta": "до 25 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/OS25000_ru/p5/flavors/p5_flavor_18.png"
+        },
+        {
+          "name": "Черника Малина Лёд",
+          "meta": "до 25 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/OS25000_ru/p5/flavors/p5_flavor_19.png"
+        },
+        {
+          "name": "Яблоко Персик Виноград",
+          "meta": "до 25 000 затяжек",
+          "photo": "https://d3eye3cs3prop8.cloudfront.net/products/OS25000_ru/p5/flavors/p5_flavor_20.png"
         }
       ],
-      "incomplete": true
+      "photo": "https://d3eye3cs3prop8.cloudfront.net/products/OS25000_ru/p5/flavors/p5_flavor_15.png"
     }
   ]
 }
